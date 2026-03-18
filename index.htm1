@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свадьба</title>
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: linear-gradient(180deg, #fff1f5, #ffffff);
+font-family: 'Georgia', serif;
+}
+
+.container {
+text-align: center;
+padding: 30px 20px;
+}
+
+h1 {
+font-size: 28px;
+color: #b76e79;
+margin-bottom: 10px;
+}
+
+.names {
+font-size: 24px;
+margin-bottom: 20px;
+color: #444;
+}
+
+.timer {
+font-size: 26px;
+background: rgba(255,255,255,0.7);
+padding: 15px;
+border-radius: 15px;
+display: inline-block;
+box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.date {
+margin-top: 15px;
+font-size: 16px;
+color: #888;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<h1>Мы женимся 💖</h1>
+<div class="names">Анастасия & Данил</div>
+<div id="timer" class="timer"></div>
+<div class="date">11 августа 2026</div>
+</div>
+
+<script>
+const targetDate = new Date("2026-08-11T00:00:00");
+
+function updateTimer() {
+const now = new Date();
+const diff = targetDate - now;
+
+if (diff <= 0) {
+document.getElementById("timer").innerHTML = "Этот день настал 💍";
+return;
+}
+
+const s = Math.floor(diff / 1000);
+const d = Math.floor(s / 86400);
+const h = Math.floor((s % 86400) / 3600);
+const m = Math.floor((s % 3600) / 60);
+const sec = s % 60;
+
+document.getElementById("timer").innerHTML =
+d + " д " + h + " ч " + m + " м " + sec + " с";
+}
+
+setInterval(updateTimer, 1000);
+updateTimer();
+</script>
+
+</body>
+</html>
